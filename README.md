@@ -71,7 +71,7 @@ For summaries, the map holds each file's code (up to 24,000 characters a file). 
 
 ## Design
 
-Repo atlas uses Studio G's design system: its tokens (`src/viewer/tokens.css`, copied by hand from Studio G), Inter and Instrument Serif (embedded, SIL Open Font License), the dotted canvas, and two themes, Light and After hours, with the Eclipse switch. Its signature colour is mint. Folders and file types take the tag colours.
+Repo atlas uses Studio G's brand: its tokens (`src/viewer/tokens.css`, copied by hand from Studio G), IBM Plex Serif, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono (embedded, SIL Open Font License), the dotted canvas, and two themes, Light and After hours, with the Eclipse switch. Cobalt is for links and focus; the chosen option is pressed in. In the city, mint (the Repo suite's colour) marks the most used files. Folders and file types take the tag colours.
 
 ## What it reads
 

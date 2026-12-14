@@ -31,6 +31,7 @@ export function readColours() {
     muted: col("--ink-muted"),
     line: col("--line"),
     sig: col("--sig"),
+    heat: col("--heat"),
     uses: col("--uses"),
     usedBy: col("--used-by"),
     other: surface2.clone().lerp(ink, dark ? 0.35 : 0.08),
@@ -72,7 +73,7 @@ export function createPalette(app) {
   const areaColor = (a) => (a ? app.C.tag[TAGS[areaIndex.get(a.path) % TAGS.length]] : app.C.other);
   const typeColor = (ext) => (TYPE_TAG[ext] ? app.C.tag[TYPE_TAG[ext]] : app.C.other);
   const maxFanIn = Math.max(1, ...G.usedBy.map((u) => u.length));
-  const heat = (t) => app.C.line.clone().lerp(app.C.sig, 0.1 + 0.9 * t);
+  const heat = (t) => app.C.line.clone().lerp(app.C.heat, 0.1 + 0.9 * t);
 
   const fileColor = (i, mode) => {
     const p = data.files[i].path;

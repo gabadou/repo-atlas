@@ -1,5 +1,6 @@
-/* Studio G's tokens, copied by hand from studio-g/src/styles/tokens.css (19 Nov 2026). Nothing is synced:
-   to follow a change in Studio G, copy the file again (without its @font-face rules: bin/atlas.mjs embeds the fonts). */
+/* Studio G's tokens, copied by hand from studio-g/src/styles/tokens.css (14 Dec 2026). Nothing is synced:
+   to follow a change in Studio G, copy the file again (without its @font-face rules: src/render.mjs embeds the fonts). */
+
 :root {
   --space-1: 4px;
   --space-2: 8px;
@@ -11,10 +12,35 @@
   --radius-sm: 5px;
   --radius-md: 7px;
   --radius-lg: 10px;
-  --font-display: "Instrument Serif", Georgia, serif;
-  --font-sans: Inter, system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, Menlo, monospace;
-  --font-fm: "Bricolage Grotesque", Inter, system-ui, sans-serif;
+  --radius-hud: 12px;
+  --radius-sheet: 18px;
+  --radius-pill: 999px;
+  --font-display: "IBM Plex Serif", Georgia, serif;
+  --font-sans: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --font-fm: "Bricolage Grotesque", "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --text-display-xl: 48px;
+  --leading-display-xl: 54px;
+  --text-display: 32px;
+  --leading-display: 38px;
+  --text-display-sm: 24px;
+  --leading-display-sm: 30px;
+  --text-title: 17px;
+  --leading-title: 24px;
+  --text-body: 15px;
+  --leading-body: 22px;
+  --text-body-sm: 13px;
+  --leading-body-sm: 20px;
+  --text-label: 13px;
+  --leading-label: 16px;
+  --text-meta: 12px;
+  --leading-meta: 16px;
+  --text-code: 13px;
+  --leading-code: 20px;
+  --text-wordmark: 33px;
+  --leading-wordmark: 1;
+  --text-fm-cover: 15px;
+  --leading-fm-cover: 20px;
 }
 
 /* Light (default) */
@@ -25,10 +51,11 @@
   --surface: #ffffff;
   --surface-2: #f7f7f7;
   --line: #e6e6e6;
+  --line-strong: #8a8a8a;
   --ink: #1a1a1a;
   --ink-muted: #6e6e6e;
   --ink-inverse: #ffffff;
-  --accent: #1f4fd8;
+  --accent: #0047bb;
   --accent-soft: #e3eafb;
   --danger: #c23a22;
   --tag-sun: #fcefc7;
@@ -43,8 +70,6 @@
   --tag-lilac-ink: #54348c;
   --tag-vermilion: #fbe3dc;
   --tag-vermilion-ink: #a8361c;
-  --tag-marigold: #fcebc0;
-  --tag-marigold-ink: #7a4f00;
   --tag-onair: #fbe3d7;
   --tag-onair-ink: #a8380c;
   --spark-sun: #e8b400;
@@ -52,9 +77,8 @@
   --spark-rose: #d64570;
   --spark-lilac: #7b55d1;
   --spark-vermilion: #e0452b;
-  --spark-marigold: #e9a21a;
-  --spark-marigold-on: #1c1a14;
   --spark-onair: #ff5a1f;
+  --spark-on-ink: #8fa8f0;
   --fm-night: #17120f;
   --fm-dim: #5a4e45;
   --fm-amber: #ffb547;
@@ -62,9 +86,33 @@
   --fm-muted: #b5a99b;
   --fm-unsaid: #8c7f72;
   --fm-glow: #7a2c12;
-  --spark-on-ink: #8fa8f0;
-  --shadow-focus: 0 0 0 3px rgba(31, 79, 216, 0.22);
+  --px-ink: #1a1a1a;
+  --px-white: #ffffff;
+  --px-charcoal: #2c2c2c;
+  --px-denim: #1d4f8c;
+  --px-denim-shade: #163d6c;
+  --px-lens: #dcebfc;
+  --px-skin-1: #f2d2b6;
+  --px-skin-1-shade: #dcb89a;
+  --px-skin-3: #e0b48f;
+  --px-skin-3-shade: #c99872;
+  --px-skin-4: #c68c62;
+  --px-skin-4-shade: #a8734c;
+  --px-skin-5: #8d5a3b;
+  --px-skin-5-shade: #74482e;
+  --px-hair-brown: #3b2a20;
+  --px-hair-brown-hi: #5a4030;
+  --px-hair-auburn: #7a4a2a;
+  --px-hair-auburn-hi: #9a6a48;
+  --px-hair-blond: #c98a4a;
+  --px-hair-blond-hi: #e0a868;
+  --px-sand: #d8c3a5;
+  --px-sand-shade: #bfa98b;
+  --px-grey: #3a3a3a;
+  --px-rose: #d64570;
+  --px-rose-shade: #a8304f;
   --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.08);
+  --shadow-focus: 0 0 0 3px rgba(0, 71, 187, 0.22);
 }
 
 /* After hours: follows the system setting unless the page forces light */
@@ -76,6 +124,7 @@
     --surface: #181818;
     --surface-2: #1e1e1e;
     --line: #2c2c2c;
+    --line-strong: #707070;
     --ink: #ededed;
     --ink-muted: #9a9a9a;
     --ink-inverse: #131313;
@@ -94,8 +143,6 @@
     --tag-lilac-ink: #c3aef2;
     --tag-vermilion: #3d1e16;
     --tag-vermilion-ink: #f5a08a;
-    --tag-marigold: #3a2c10;
-    --tag-marigold-ink: #f5c565;
     --tag-onair: #2a1d16;
     --tag-onair-ink: #ff9a6b;
     --spark-sun: #e8b400;
@@ -103,9 +150,8 @@
     --spark-rose: #d64570;
     --spark-lilac: #7b55d1;
     --spark-vermilion: #e0452b;
-    --spark-marigold: #e9a21a;
-    --spark-marigold-on: #1c1a14;
     --spark-onair: #ff5a1f;
+    --spark-on-ink: #0047bb;
     --fm-night: #17120f;
     --fm-dim: #5a4e45;
     --fm-amber: #ffb547;
@@ -113,9 +159,33 @@
     --fm-muted: #b5a99b;
     --fm-unsaid: #8c7f72;
     --fm-glow: #7a2c12;
-    --spark-on-ink: #1f4fd8;
-    --shadow-focus: 0 0 0 3px rgba(124, 155, 242, 0.24);
+    --px-ink: #0b0b0b;
+    --px-white: #ffffff;
+    --px-charcoal: #2c2c2c;
+    --px-denim: #1d4f8c;
+    --px-denim-shade: #163d6c;
+    --px-lens: #dcebfc;
+    --px-skin-1: #f2d2b6;
+    --px-skin-1-shade: #dcb89a;
+    --px-skin-3: #e0b48f;
+    --px-skin-3-shade: #c99872;
+    --px-skin-4: #c68c62;
+    --px-skin-4-shade: #a8734c;
+    --px-skin-5: #8d5a3b;
+    --px-skin-5-shade: #74482e;
+    --px-hair-brown: #3b2a20;
+    --px-hair-brown-hi: #5a4030;
+    --px-hair-auburn: #7a4a2a;
+    --px-hair-auburn-hi: #9a6a48;
+    --px-hair-blond: #c98a4a;
+    --px-hair-blond-hi: #e0a868;
+    --px-sand: #d8c3a5;
+    --px-sand-shade: #bfa98b;
+    --px-grey: #3a3a3a;
+    --px-rose: #d64570;
+    --px-rose-shade: #a8304f;
     --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.5);
+    --shadow-focus: 0 0 0 3px rgba(124, 155, 242, 0.24);
   }
 }
 [data-theme="dark"] {
@@ -125,6 +195,7 @@
   --surface: #181818;
   --surface-2: #1e1e1e;
   --line: #2c2c2c;
+  --line-strong: #707070;
   --ink: #ededed;
   --ink-muted: #9a9a9a;
   --ink-inverse: #131313;
@@ -143,8 +214,6 @@
   --tag-lilac-ink: #c3aef2;
   --tag-vermilion: #3d1e16;
   --tag-vermilion-ink: #f5a08a;
-  --tag-marigold: #3a2c10;
-  --tag-marigold-ink: #f5c565;
   --tag-onair: #2a1d16;
   --tag-onair-ink: #ff9a6b;
   --spark-sun: #e8b400;
@@ -152,9 +221,8 @@
   --spark-rose: #d64570;
   --spark-lilac: #7b55d1;
   --spark-vermilion: #e0452b;
-  --spark-marigold: #e9a21a;
-  --spark-marigold-on: #1c1a14;
   --spark-onair: #ff5a1f;
+  --spark-on-ink: #0047bb;
   --fm-night: #17120f;
   --fm-dim: #5a4e45;
   --fm-amber: #ffb547;
@@ -162,19 +230,44 @@
   --fm-muted: #b5a99b;
   --fm-unsaid: #8c7f72;
   --fm-glow: #7a2c12;
-  --spark-on-ink: #1f4fd8;
-  --shadow-focus: 0 0 0 3px rgba(124, 155, 242, 0.24);
+  --px-ink: #0b0b0b;
+  --px-white: #ffffff;
+  --px-charcoal: #2c2c2c;
+  --px-denim: #1d4f8c;
+  --px-denim-shade: #163d6c;
+  --px-lens: #dcebfc;
+  --px-skin-1: #f2d2b6;
+  --px-skin-1-shade: #dcb89a;
+  --px-skin-3: #e0b48f;
+  --px-skin-3-shade: #c99872;
+  --px-skin-4: #c68c62;
+  --px-skin-4-shade: #a8734c;
+  --px-skin-5: #8d5a3b;
+  --px-skin-5-shade: #74482e;
+  --px-hair-brown: #3b2a20;
+  --px-hair-brown-hi: #5a4030;
+  --px-hair-auburn: #7a4a2a;
+  --px-hair-auburn-hi: #9a6a48;
+  --px-hair-blond: #c98a4a;
+  --px-hair-blond-hi: #e0a868;
+  --px-sand: #d8c3a5;
+  --px-sand-shade: #bfa98b;
+  --px-grey: #3a3a3a;
+  --px-rose: #d64570;
+  --px-rose-shade: #a8304f;
   --shadow-float: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-focus: 0 0 0 3px rgba(124, 155, 242, 0.24);
 }
 
 /* Type styles */
-.t-display-xl { font-family: var(--font-display); font-size: 48px; line-height: 52px; font-weight: 400; letter-spacing: -0.01em; }
-.t-display { font-family: var(--font-display); font-size: 32px; line-height: 38px; font-weight: 400; }
-.t-display-sm { font-family: var(--font-display); font-size: 24px; line-height: 30px; font-weight: 400; }
-.t-title { font-family: var(--font-sans); font-size: 17px; line-height: 24px; font-weight: 600; }
-.t-body { font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 400; }
-.t-body-sm { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 400; }
-.t-label { font-family: var(--font-sans); font-size: 13px; line-height: 16px; font-weight: 500; }
-.t-meta { font-family: var(--font-mono); font-size: 11px; line-height: 14px; font-weight: 500; letter-spacing: 0.06em; }
-.t-code { font-family: var(--font-mono); font-size: 13px; line-height: 20px; font-weight: 400; }
-.t-wordmark { font-family: var(--font-sans); font-size: 33px; line-height: 1; font-weight: 600; letter-spacing: 0.18em; }
+.t-display-xl { font-family: "IBM Plex Serif", Georgia, serif; font-size: 48px; line-height: 54px; font-weight: 500; letter-spacing: -0.01em; }
+.t-display { font-family: "IBM Plex Serif", Georgia, serif; font-size: 32px; line-height: 38px; font-weight: 500; letter-spacing: -0.005em; }
+.t-display-sm { font-family: "IBM Plex Serif", Georgia, serif; font-size: 24px; line-height: 30px; font-weight: 500; }
+.t-title { font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; font-size: 17px; line-height: 24px; font-weight: 600; }
+.t-body { font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; font-size: 15px; line-height: 22px; font-weight: 400; }
+.t-body-sm { font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; font-size: 13px; line-height: 20px; font-weight: 400; }
+.t-label { font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; font-size: 13px; line-height: 16px; font-weight: 600; }
+.t-meta { font-family: "Atkinson Hyperlegible Mono", ui-monospace, monospace; font-size: 12px; line-height: 16px; font-weight: 500; }
+.t-code { font-family: "Atkinson Hyperlegible Mono", ui-monospace, monospace; font-size: 13px; line-height: 20px; font-weight: 400; }
+.t-wordmark { font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; font-size: 33px; line-height: 1; font-weight: 600; letter-spacing: 0.14em; }
+.t-fm-cover { font-family: "Bricolage Grotesque", "Atkinson Hyperlegible Next", system-ui, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; }

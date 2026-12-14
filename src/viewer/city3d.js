@@ -112,7 +112,7 @@ export function createCity3d(app) {
     c.height = ch;
     const g = c.getContext("2d");
     let fs = ch * (big ? 0.6 : 0.5);
-    const font = (s, weight = 600) => `${weight} ${s}px Inter, system-ui, sans-serif`;
+    const font = (s, weight = 600) => `${weight} ${s}px "Atkinson Hyperlegible Next", system-ui, sans-serif`;
     const track = (s) => { if ("letterSpacing" in g) g.letterSpacing = `${(s * 0.08).toFixed(1)}px`; };
     g.font = font(fs);
     track(fs);
@@ -169,7 +169,7 @@ export function createCity3d(app) {
     }
   };
   paintLabels();
-  // Repaint once Inter has loaded (the first paint may have used the fallback font).
+  // Repaint once Atkinson Hyperlegible Next has loaded (the first paint may have used the fallback font).
   document.fonts?.ready.then(paintLabels);
 
   return { plates, towers, pkgMesh, pkgGroup, labelGroup, top, pkgTop, paintLabels, placeFloating };

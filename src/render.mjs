@@ -18,13 +18,12 @@ function bundle() {
 
 function styles() {
   // The fonts are embedded, so a map works offline.
-  const face = (family, file, weight) =>
+  const face = (family, file, weight) => // weight: one value, or a variable font's range ("200 800")
     `@font-face{font-family:"${family}";src:url(data:font/woff2;base64,${fs.readFileSync(viewer("fonts", file)).toString("base64")}) format("woff2");font-weight:${weight};font-style:normal;font-display:swap}`;
   return [
-    face("Inter", "Inter-400.woff2", 400),
-    face("Inter", "Inter-500.woff2", 500),
-    face("Inter", "Inter-600.woff2", 600),
-    face("Instrument Serif", "InstrumentSerif-400.woff2", 400),
+    face("IBM Plex Serif", "IBMPlexSerif-500.woff2", 500),
+    face("Atkinson Hyperlegible Next", "AtkinsonHyperlegibleNext-200-800.woff2", "200 800"),
+    face("Atkinson Hyperlegible Mono", "AtkinsonHyperlegibleMono-200-800.woff2", "200 800"),
     fs.readFileSync(viewer("tokens.css"), "utf8"),
     fs.readFileSync(viewer("viewer.css"), "utf8"),
   ].join("\n");
