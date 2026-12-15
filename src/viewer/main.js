@@ -1,4 +1,4 @@
-// Repo atlas, the map. Reads the data embedded in the page, builds each part, and runs the frame loop.
+// Atlas, the map. Reads the data embedded in the page, builds each part, and runs the frame loop.
 // Each part gets `app` and finds the others on it when it needs them.
 import { analyse } from "./graph.js";
 import { buildTree, layout } from "./city.js";

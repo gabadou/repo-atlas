@@ -61,7 +61,7 @@ export function serve({ root, port = 4317, open = false, source = true }) {
   });
 
   const ai = async (req, res, url) => {
-    if (!ours(req)) return json(res, 403, { error: "Only repo atlas's own pages can do that." });
+    if (!ours(req)) return json(res, 403, { error: "Only Atlas's own pages can do that." });
     if (url.pathname === "/api/ai" && req.method === "GET") return json(res, 200, status(PROVIDERS));
     if (url.pathname === "/api/ai" && req.method === "POST") {
       const { provider, model, key } = await body(req);
@@ -139,7 +139,7 @@ export function serve({ root, port = 4317, open = false, source = true }) {
 
   server.listen(port, "127.0.0.1", () => {
     const url = `http://localhost:${port}/`;
-    console.log(`Repo atlas: ${url}  (projects from ${root})`);
+    console.log(`Atlas: ${url}  (projects from ${root})`);
     if (open) {
       const opener = process.platform === "darwin" ? "open" : process.platform === "win32" ? "start" : "xdg-open";
       execFile(opener, [url], () => {});

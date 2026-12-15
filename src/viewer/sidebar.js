@@ -12,7 +12,7 @@ export function createSidebar(app) {
     const back = $("back");
     back.href = data.back.href;
     back.hidden = false;
-    // Came from the same site (a room's map stand, the Repo Atlas shelf…): go back to exactly where you were.
+    // Came from the same site (a room's map stand, the Atlas shelf…): go back to exactly where you were.
     // Opened directly: the link goes to --back, named by --back-label.
     let fromSite = false;
     try { fromSite = !!document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1; } catch {}

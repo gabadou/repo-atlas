@@ -1,4 +1,4 @@
-# repo atlas
+# Atlas
 
 A 3D map of a repo's architecture, laid out as a city. Point it at your code folder: it reads the files and their imports, and shows each project as a city you can turn, search and click. Everything runs on your computer.
 
@@ -62,7 +62,7 @@ Add a Claude or OpenAI key from **AI summaries** in the left panel (or from a bu
 
 Where the key lives:
 
-- **With `atlas serve`** (`npm start`): once for every project, on your computer: in the macOS keychain (as "Repo Atlas (claude)" or "(openai)"), elsewhere in `~/.config/repo-atlas/keys.json`, readable by you only. If `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` is set, it's used without asking. The page never sees the key: the local server sends the request to the provider.
+- **With `atlas serve`** (`npm start`): once for every project, on your computer: in the macOS keychain (as "Atlas (claude)" or "(openai)"), elsewhere in `~/.config/repo-atlas/keys.json`, readable by you only. If `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` is set, it's used without asking. The page never sees the key: the local server sends the request to the provider.
 - **In a map file**: in that browser's storage, and the request goes from the browser straight to the provider.
 
 Either way, it's billed to your key and nothing goes through anyone else.
@@ -71,7 +71,7 @@ For summaries, the map holds each file's code (up to 24,000 characters a file). 
 
 ## Design
 
-Repo atlas uses Studio G's brand: its tokens (`src/viewer/tokens.css`, copied by hand from Studio G), IBM Plex Serif, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono (embedded, SIL Open Font License), the dotted canvas, and two themes, Light and After hours, with the Eclipse switch. Cobalt is for links and focus; the chosen option is pressed in. In the city, mint (the Repo suite's colour) marks the most used files. Folders and file types take the tag colours.
+Atlas uses Studio G's brand: its tokens (`src/viewer/tokens.css`, copied by hand from Studio G), IBM Plex Serif, Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono (embedded, SIL Open Font License), the dotted canvas, and two themes, Light and After hours, with the Eclipse switch. Cobalt is for links and focus; the chosen option is pressed in. In the city, mint (the Repo suite's colour) marks the most used files. Folders and file types take the tag colours.
 
 ## What it reads
 

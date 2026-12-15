@@ -69,7 +69,7 @@ export function save(provider, model, key) {
     if (where() === "keychain") {
       // Through `security -i` (stdin), so the key never shows in the process list.
       const r = spawnSync("security", ["-i"], {
-        input: `add-generic-password -U -s ${SERVICE} -a ${provider} -l "Repo Atlas (${provider})" -w "${key}"\n`,
+        input: `add-generic-password -U -s ${SERVICE} -a ${provider} -l "Atlas (${provider})" -w "${key}"\n`,
         encoding: "utf8",
       });
       if (r.status !== 0 || /error/i.test(r.stderr || "")) throw new Error("The keychain didn't take the key.");

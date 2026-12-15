@@ -33,7 +33,7 @@ function styles() {
 export function renderMap(data, { server = false } = {}) {
   const json = (v) => JSON.stringify(v).replace(/</g, "\\u003c");
   const fill = {
-    title: `${escapeHtml(data.name)} · repo atlas`,
+    title: `${escapeHtml(data.name)} · Atlas`,
     css: styles(),
     server: json(server),
     data: json(data),
