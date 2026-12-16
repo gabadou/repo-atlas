@@ -21,11 +21,20 @@
   "bin": {
     "atlas": "bin/atlas.mjs"
   },
+  "files": [
+    "bin",
+    "src",
+    "scripts",
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
   "scripts": {
     "start": "node bin/atlas.mjs serve --open",
     "serve": "node bin/atlas.mjs serve",
     "build": "node scripts/build.mjs",
-    "map": "node bin/atlas.mjs"
+    "map": "node bin/atlas.mjs",
+    "prepare": "node scripts/build.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -11,6 +11,9 @@ import { renderMap } from "../src/render.mjs";
 import { serve } from "../src/serve.mjs";
 
 const home = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+// Installed (npx, npm install -g): atlas lives in a node_modules folder, so it works from the folder you run it in.
+// From a clone: next to your other repos, as before (the folder repo-atlas sits in, and maps/ in repo-atlas).
+const installed = home.split(path.sep).includes("node_modules");
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
@@ -24,13 +27,14 @@ const positional = args.filter((a, i) => !a.startsWith("-") && !["--out", "--ign
 if (flag("-h") || flag("--help") || !args.length) {
   console.log(`Usage:
   atlas serve [folder]   open the map in your browser, with a picker for the projects in [folder]
-                         (default: the folder repo-atlas sits in, e.g. ~/Code)
+                         (default: this folder when installed; from a clone, the folder repo-atlas sits in)
   atlas <repo>           write one map as a self-contained HTML file
 
 Options:
   --open           open the browser
   --port <n>       serve: the port (default 4317)
-  --out <file>     <repo>: where to write the map (default: maps/<repo>.html in repo-atlas)
+  --out <file>     <repo>: where to write the map (default: <repo>.html here when installed;
+                   from a clone, maps/<repo>.html in repo-atlas)
   --all            also show data and docs files nothing imports (.md, .json, …)
   --no-source      leave the code out of the map (it's there for the optional AI summaries)
   --public         <repo>: structure only, for a map anyone may see (no code, comments, doc quotes,
@@ -42,7 +46,7 @@ Options:
 }
 
 if (positional[0] === "serve") {
-  const root = path.resolve(positional[1] || path.dirname(home));
+  const root = path.resolve(positional[1] || (installed ? process.cwd() : path.dirname(home)));
   if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
     console.error(`Not a folder: ${root}`);
     process.exit(1);
@@ -64,7 +68,8 @@ if (positional[0] === "serve") {
     (data.unresolved ? `, ${data.unresolved} imports not found` : "") +
     ` (${Date.now() - t0} ms)`,
   );
-  const out = path.resolve(value("--out") || path.join(home, "maps", `${data.name}.${flag("--json") ? "json" : "html"}`));
+  const file = `${data.name}.${flag("--json") ? "json" : "html"}`;
+  const out = path.resolve(value("--out") || (installed ? path.join(process.cwd(), file) : path.join(home, "maps", file)));
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, flag("--json") ? JSON.stringify(data) : renderMap(data));
   console.log(`Wrote ${out}` + (flag("--json") || flag("--no-source") || flag("--public") ? "" : " (it holds the code, for the optional AI summaries: --no-source leaves it out)"));

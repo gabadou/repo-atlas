@@ -14,6 +14,21 @@ A 3D map of a repo's architecture, laid out as a city. Point it at your code fol
 
 ## Use
 
+In one line, from the folder that holds your projects (such as `~/Code`), with Node 20 or later:
+
+```sh
+npx github:gabadou/repo-atlas serve --open
+```
+
+Or install it, for an `atlas` command anywhere:
+
+```sh
+npm install -g github:gabadou/repo-atlas
+atlas serve --open
+```
+
+Installed, Atlas works from the folder you run it in: `serve` lists the projects there, and a single map is written there. From a clone:
+
 ```sh
 npm install
 npm start            # = node bin/atlas.mjs serve --open
