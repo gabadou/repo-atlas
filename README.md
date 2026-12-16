@@ -9,7 +9,7 @@ A 3D map of a repo's architecture, laid out as a city. Point it at your code fol
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
-  <img alt="three.js mapped as a city: folders as districts, files as buildings, imports as arcs" src="docs/screenshot-light.png">
+  <img alt="Hono mapped as a city: folders as districts, files as buildings, imports as arcs" src="docs/screenshot-light.png">
 </picture>
 
 ## Use
